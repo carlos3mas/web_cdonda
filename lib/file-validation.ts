@@ -93,7 +93,9 @@ const FILE_SIGNATURES: FileSignature[] = [
 /**
  * Valida el tipo de archivo usando magic numbers (primeros bytes)
  */
-export async function validateFileType(file: File): Promise<{ valid: boolean; type?: string; error?: string }> {
+export async function validateFileType(
+  file: { arrayBuffer: () => Promise<ArrayBuffer> }
+): Promise<{ valid: boolean; type?: string; error?: string }> {
   try {
     // Leer los primeros 12 bytes del archivo
     const buffer = await file.arrayBuffer()
@@ -143,7 +145,10 @@ export async function validateFileType(file: File): Promise<{ valid: boolean; ty
 /**
  * Valida el tamaño del archivo
  */
-export function validateFileSize(file: File, maxSizeMB: number = 10): { valid: boolean; error?: string } {
+export function validateFileSize(
+  file: { size: number },
+  maxSizeMB: number = 10
+): { valid: boolean; error?: string } {
   const maxSizeBytes = maxSizeMB * 1024 * 1024
 
   if (file.size > maxSizeBytes) {
@@ -166,7 +171,10 @@ export function validateFileSize(file: File, maxSizeMB: number = 10): { valid: b
 /**
  * Validación completa del archivo
  */
-export async function validateFile(file: File, maxSizeMB: number = 10): Promise<{ valid: boolean; error?: string; type?: string }> {
+export async function validateFile(
+  file: { size: number; arrayBuffer: () => Promise<ArrayBuffer> },
+  maxSizeMB: number = 10
+): Promise<{ valid: boolean; error?: string; type?: string }> {
   // Validar tamaño
   const sizeValidation = validateFileSize(file, maxSizeMB)
   if (!sizeValidation.valid) {

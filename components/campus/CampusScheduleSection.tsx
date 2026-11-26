@@ -2,18 +2,18 @@
 
 import { motion } from 'framer-motion'
 import { Card, CardContent } from '@/components/ui/card'
-import { Clock, Waves } from 'lucide-react'
+import { Clock } from 'lucide-react'
 import { useI18n } from '@/lib/i18n/context'
 
 export function CampusScheduleSection() {
   const { t } = useI18n()
   
   const schedule = [
-    { time: '9:00 - 9:30',   icon: Clock,  activity: t('campusSchedule.recepcion'),          description: t('campusSchedule.recepcionDesc') },
-    { time: '9:30 - 10:45',  icon: Clock,  activity: t('campusSchedule.entrenamientoTecnico'), description: t('campusSchedule.entrenamientoTecnicoDesc') },
-    { time: '10:45 - 11:15', icon: Clock,  activity: t('campusSchedule.almuerzo'),            description: t('campusSchedule.almuerzoDesc') },
-    { time: '11:15 - 12:00', icon: Clock,  activity: t('campusSchedule.partidos'),            description: t('campusSchedule.partidosDesc') },
-    { time: '12:00 - 13:00', icon: Waves,  activity: t('campusSchedule.piscina'),             description: t('campusSchedule.piscinaDesc') },
+    { time: '9:00 - 9:30', icon: Clock, activity: t('campusSchedule.recepcion'), description: t('campusSchedule.recepcionDesc') },
+    { time: '9:30 - 10:45', icon: Clock, activity: t('campusSchedule.entrenamientoTecnico'), description: t('campusSchedule.entrenamientoTecnicoDesc') },
+    { time: '10:45 - 11:15', icon: Clock, activity: t('campusSchedule.almuerzo'), description: t('campusSchedule.almuerzoDesc') },
+    { time: '11:15 - 12:30', icon: Clock, activity: t('campusSchedule.partidos'), description: t('campusSchedule.partidosDesc') },
+    { time: '12:30 - 13:00', icon: Clock, activity: t('campusSchedule.actividades'), description: t('campusSchedule.actividadesDesc') },
   ]
 
   return (

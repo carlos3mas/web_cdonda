@@ -13,13 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/campus-verano`,
+      url: `${baseUrl}/campus-navidad`,
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/campus-verano/inscripcion`,
+      url: `${baseUrl}/campus-navidad/inscripcion`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
@@ -29,18 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/inscripcion-anual`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/foto-ficha`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.75,
     },
     {
       url: `${baseUrl}/politica-cookies`,

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Calendar, Users, GraduationCap, ArrowRight, Check, Camera, FileUp } from 'lucide-react'
+import { Calendar, Users, GraduationCap, ArrowRight, Check } from 'lucide-react'
 import { useI18n } from '@/lib/i18n/context'
 
 export function InscripcionSelection() {
@@ -17,15 +17,15 @@ export function InscripcionSelection() {
       title: t('inscripcionSelection.campusNavidad'),
       description: t('inscripcionSelection.campusNavidadDesc'),
       icon: Calendar,
-      available: false,
-      href: '#',
+      available: true,
+      href: '/campus-navidad/inscripcion?tipo=campus-navidad',
       features: [
         t('inscripcionSelection.campusNavidadFeature1'),
         t('inscripcionSelection.campusNavidadFeature2'),
         t('inscripcionSelection.campusNavidadFeature3'),
         t('inscripcionSelection.campusNavidadFeature4')
       ],
-      badge: t('inscripcionSelection.proximamente')
+      badge: t('inscripcionSelection.disponible')
     },
     {
       id: 'campus-pascua',
@@ -46,29 +46,29 @@ export function InscripcionSelection() {
       title: t('inscripcionSelection.campusVerano'),
       description: t('inscripcionSelection.campusVeranoDesc'),
       icon: Calendar,
-      available: true,
-      href: '/campus-verano/inscripcion?tipo=campus-verano',
+      available: false,
+      href: '#',
       features: [
         t('inscripcionSelection.campusVeranoFeature1'),
         t('inscripcionSelection.campusVeranoFeature2'),
         t('inscripcionSelection.campusVeranoFeature3')
       ],
-      badge: t('inscripcionSelection.disponible')
+      badge: t('inscripcionSelection.proximamente')
     },
     {
       id: 'anual',
       title: t('inscripcionSelection.anual'),
       description: t('inscripcionSelection.anualDesc'),
       icon: GraduationCap,
-      available: true,
-      href: '/inscripcion-anual',
+      available: false,
+      href: '#',
       features: [
         t('inscripcionSelection.anualFeature1'),
         t('inscripcionSelection.anualFeature2'),
         t('inscripcionSelection.anualFeature3'),
         t('inscripcionSelection.anualFeature4')
       ],
-      badge: t('inscripcionSelection.disponible')
+      badge: t('inscripcionSelection.proximamente')
     }
   ]
 
@@ -167,55 +167,6 @@ export function InscripcionSelection() {
           )
         })}
       </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.35 }}
-        className="max-w-4xl mx-auto mb-12"
-      >
-        <Card className="border-violet-200 bg-violet-50/40">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-xl text-violet-800">¿Ya te has inscrito?</CardTitle>
-            <CardDescription className="text-base text-violet-900/80">
-              Si ya has formalizado la inscripción anual, puedes completar estos trámites sin volver a
-              rellenar el formulario.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Link href="/inscripcion-anual" className="w-full">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full h-auto py-4 justify-start border-blue-200 bg-white hover:bg-blue-50"
-              >
-                <FileUp className="h-5 w-5 mr-3 text-blue-600 flex-shrink-0" />
-                <span className="text-left">
-                  <span className="block font-semibold text-gray-900">Justificantes de pago</span>
-                  <span className="block text-xs text-gray-500 font-normal">
-                    Sube o actualiza el justificante de cuota
-                  </span>
-                </span>
-              </Button>
-            </Link>
-            <Link href="/foto-ficha" className="w-full">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full h-auto py-4 justify-start border-violet-200 bg-white hover:bg-violet-50"
-              >
-                <Camera className="h-5 w-5 mr-3 text-violet-700 flex-shrink-0" />
-                <span className="text-left">
-                  <span className="block font-semibold text-gray-900">Foto de ficha</span>
-                  <span className="block text-xs text-gray-500 font-normal">
-                    Añade o cambia la foto tipo carnet
-                  </span>
-                </span>
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
-      </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}

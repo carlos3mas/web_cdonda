@@ -182,9 +182,16 @@ export async function POST(request: NextRequest) {
     const justificanteFile = formData.get('justificantePago') as File | null
     const firmaFile = formData.get('firmaTutor') as File | null
 
-    const tipo = tipoInscripcion || 'campus-verano'
+    const tipo = tipoInscripcion || 'campus-navidad'
     const isAnual = tipo === 'anual'
     const isCampusVerano = tipo === 'campus-verano'
+
+    if (isAnual || tipo === 'campus-verano' || tipo === 'campus-pascua') {
+      return NextResponse.json(
+        { error: 'Esta inscripción no está abierta' },
+        { status: 403 }
+      )
+    }
 
     // ── Rama inscripción anual ────────────────────────────────────────────────
     if (isAnual) {

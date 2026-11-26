@@ -70,7 +70,7 @@ const FIELD_ALIASES: Record<string, string[]> = {
   tipoProcede: ['MARCAR SI PROCEDE'],
   fechaInscripcion: ['fechaInscripcion'],
   idInscripcion: ['idInscripcion'],
-  firma: ['FIRMA', 'firma', 'Firma', 'firma jugador', 'firma tutor']
+  firma: ['FIRMA', 'firma', 'Firma', 'Firma tutor', 'firma jugador', 'firma tutor']
 }
 
 type FirmaRect = { x: number; y: number; width: number; height: number }
@@ -256,9 +256,32 @@ export async function fillPDFTemplate(templatePath: string, inscripcion: Inscrip
     fillTextField('medicacion', inscripcion.medicacion || '')
     fillTextField('alergico', inscripcion.alergico || '')
     fillTextField('nombreTutor', inscripcion.nombreTutor)
-    fillTextField('dniTutor', inscripcion.dni)
+    if (inscripcion.tipoInscripcion !== 'campus-navidad') {
+      fillTextField('dniTutor', inscripcion.dni)
+    }
     fillTextField('dniJugador', inscripcion.dniJugador || '')
     setTextField('lugarNacimiento', '')
+
+    if (inscripcion.tipoInscripcion === 'campus-navidad') {
+      const setExact = (name: string, value: string) => {
+        try {
+          form.getTextField(name).setText(value)
+        } catch {
+          console.warn(`Campo Navidad '${name}' no encontrado en la plantilla`)
+        }
+      }
+      setExact('nombre', inscripcion.nombreJugador || '')
+      setExact('apellidos', inscripcion.apellidos || '')
+      setExact('fechaNacimiento', formatDate(inscripcion.fechaNacimiento))
+      setExact('telefono1', inscripcion.telefono1 || '')
+      setExact('telefono2', inscripcion.telefono2 || '')
+      setExact('enfermedad', inscripcion.enfermedad || '')
+      setExact('medicacion', inscripcion.medicacion || '')
+      setExact('alergias', inscripcion.alergico || '')
+      setExact('SIP', inscripcion.numeroSeguridadSocial || '')
+      setExact('tutor', inscripcion.nombreTutor || '')
+      setExact('DNI', inscripcion.dni || '')
+    }
 
     if (inscripcion.tipoInscripcion === 'anual') {
       const nombreCompletoJugador = `${inscripcion.nombreJugador} ${inscripcion.apellidos}`.trim()
@@ -278,7 +301,7 @@ export async function fillPDFTemplate(templatePath: string, inscripcion: Inscrip
     }
 
     const semanasLabels = formatSemanasCampus(inscripcion.semanasCampus)
-    if (inscripcion.semanasCampus) {
+    if (inscripcion.tipoInscripcion === 'campus-verano' && inscripcion.semanasCampus) {
       try {
         const ids = JSON.parse(inscripcion.semanasCampus) as string[]
         for (const semana of CAMPUS_VERANO_SEMANAS) {
@@ -396,7 +419,12 @@ export async function generateInscripcionPDF(inscripcion: Inscripcion): Promise<
     color: rgb(1, 1, 1),
   })
 
-  page.drawText('Campus de Verano 2026', {
+  const tituloCampus =
+    inscripcion.tipoInscripcion === 'campus-verano'
+      ? 'Campus de Verano 2026'
+      : 'Campus de Navidad 2026'
+
+  page.drawText(tituloCampus, {
     x: 50,
     y: yPosition - 25,
     size: 16,
@@ -629,7 +657,16 @@ export async function generateInscripcionPDF(inscripcion: Inscripcion): Promise<
   })
 
   // Pie de página
-  page.drawText('Campus de Verano 2026 – Club Deportivo Onda', {
+  const pieCampus =
+    inscripcion.tipoInscripcion === 'campus-verano'
+      ? 'Campus de Verano 2026 – Club Deportivo Onda'
+      : 'Campus de Navidad 2026 – Club Deportivo Onda'
+  const pieFechas =
+    inscripcion.tipoInscripcion === 'campus-verano'
+      ? 'Vacaciones de verano 2026'
+      : 'Diciembre 2026 y enero 2027'
+
+  page.drawText(pieCampus, {
     x: width / 2 - 150,
     y: 60,
     size: 10,
@@ -637,7 +674,7 @@ export async function generateInscripcionPDF(inscripcion: Inscripcion): Promise<
     color: redColor,
   })
 
-  page.drawText('Vacaciones de verano 2026', {
+  page.drawText(pieFechas, {
     x: width / 2 - 95,
     y: 45,
     size: 9,

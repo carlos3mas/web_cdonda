@@ -17,16 +17,16 @@ const PRIMER_EQUIPO_ENABLED = process.env.NEXT_PUBLIC_ENABLE_PRIMER_EQUIPO === '
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pathname = usePathname()
-  const isCampusPage = pathname?.startsWith('/campus-verano')
+  const isCampusPage = pathname?.startsWith('/campus-navidad')
   const isPrimerEquipoPage = PRIMER_EQUIPO_ENABLED && pathname?.startsWith('/primer-equipo')
-  const isInscripcionPage = pathname === '/campus-verano/inscripcion'
+  const isInscripcionPage = pathname === '/campus-navidad/inscripcion'
   const { t } = useI18n()
 
   const campusSubsections = [
-    { href: '/campus-verano#campus-incluye', label: t('campus.queIncluyeSub') },
-    { href: '/campus-verano#campus-info', label: t('campus.informacionPractica') },
-    { href: '/campus-verano#campus-horario', label: t('campus.horarioDiario') },
-    { href: '/campus-verano#campus-cta', label: t('campus.inscrbete') },
+    { href: '/campus-navidad#campus-incluye', label: t('campus.queIncluyeSub') },
+    { href: '/campus-navidad#campus-info', label: t('campus.informacionPractica') },
+    { href: '/campus-navidad#campus-horario', label: t('campus.horarioDiario') },
+    { href: '/campus-navidad#campus-cta', label: t('campus.inscrbete') },
   ]
 
   const primerEquipoSubsections = [
@@ -38,7 +38,7 @@ export function Header() {
   ]
 
   const activeSubNav = isCampusPage && !isInscripcionPage
-    ? { path: '/campus-verano', label: t('header.campusNavidad'), subsections: campusSubsections }
+    ? { path: '/campus-navidad', label: t('header.campusNavidad'), subsections: campusSubsections }
     : isPrimerEquipoPage
       ? { path: '/primer-equipo', label: t('header.primerEquipo'), subsections: primerEquipoSubsections }
       : null
@@ -147,7 +147,7 @@ export function Header() {
     ...(PRIMER_EQUIPO_ENABLED
       ? [{ href: '/primer-equipo', label: t('header.primerEquipo'), highlight: true as const }]
       : []),
-    { href: '/campus-verano', label: t('header.campusNavidad'), highlight: true },
+    { href: '/campus-navidad', label: t('header.campusNavidad'), highlight: true },
   ]
 
   return (

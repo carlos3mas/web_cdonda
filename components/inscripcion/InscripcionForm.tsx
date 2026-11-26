@@ -30,7 +30,7 @@ interface InscripcionFormProps {
 export function InscripcionForm({ tipoInscripcion }: InscripcionFormProps) {
   const { t } = useI18n()
   const searchParams = useSearchParams()
-  const tipoFromUrl = searchParams?.get('tipo') || tipoInscripcion || 'campus-verano'
+  const tipoFromUrl = searchParams?.get('tipo') || tipoInscripcion || 'campus-navidad'
   
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
@@ -69,7 +69,7 @@ export function InscripcionForm({ tipoInscripcion }: InscripcionFormProps) {
 
   // Actualizar tipoInscripcion cuando cambie la URL
   useEffect(() => {
-    const tipo = searchParams?.get('tipo') || tipoInscripcion || 'campus-verano'
+    const tipo = searchParams?.get('tipo') || tipoInscripcion || 'campus-navidad'
     setFormData(prev => ({ ...prev, tipoInscripcion: tipo }))
   }, [searchParams, tipoInscripcion])
 

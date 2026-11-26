@@ -8,8 +8,8 @@ import { Footer } from '@/components/landing/Footer'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Campus de Navidad 2025',
-  description: 'Campus de Navidad CD Onda. Del 23 de diciembre al 3 de enero. Actividades deportivas, valores y diversión para niños de 5 a 14 años.',
+  title: 'Campus de Navidad 2026',
+  description: 'Campus de Navidad CD Onda. Días 23, 24, 28, 29, 30 y 31 de diciembre, y 4 y 5 de enero. Nacidos entre 2015 y 2022.',
   keywords: [
     'campus navidad cd onda',
     'campus fútbol navidad',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     'escuela de fútbol navidad',
   ],
   openGraph: {
-    title: 'Campus de Navidad 2025 | CD Onda',
-    description: 'Inscríbete en el Campus de Navidad del CD Onda. Del 23 de diciembre al 3 de enero.',
+    title: 'Campus de Navidad 2026 | CD Onda',
+    description: 'Inscríbete en el Campus de Navidad del CD Onda. 23, 24, 28, 29, 30 y 31 de diciembre, y 4 y 5 de enero.',
   },
 }
 

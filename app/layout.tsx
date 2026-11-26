@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'CD Onda | Club y Campus Oficial',
     description:
-      'Toda la información del CD Onda y el Campus de Navidad 2025.',
+      'Toda la información del CD Onda y el Campus de Navidad 2026.',
   },
   robots: {
     index: true,

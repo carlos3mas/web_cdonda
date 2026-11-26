@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Calendar, Clock, Users, Trophy, Waves, UtensilsCrossed } from 'lucide-react'
+import { Calendar, Clock, Users, Trophy, Shield, Camera } from 'lucide-react'
 import { useI18n } from '@/lib/i18n/context'
 
 export function CampusInfoSection() {
@@ -25,19 +25,19 @@ export function CampusInfoSection() {
       description: t('campus.planificacionDesc')
     },
     {
-      icon: Waves,
+      icon: Shield,
       title: t('campus.seguro'),
       description: t('campus.seguroDesc')
+    },
+    {
+      icon: Camera,
+      title: t('campus.fotos'),
+      description: t('campus.fotosDesc')
     },
     {
       icon: Clock,
       title: t('campus.atencion'),
       description: t('campus.atencionDesc')
-    },
-    {
-      icon: UtensilsCrossed,
-      title: t('campus.almuerzo'),
-      description: t('campus.almuerzoDesc')
     }
   ]
 

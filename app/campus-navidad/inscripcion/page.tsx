@@ -12,7 +12,7 @@ export default function InscripcionPage() {
           <div className="max-w-3xl mx-auto">
             <InscripcionPageContent />
             <Suspense fallback={<div className="text-center py-8">Cargando formulario...</div>}>
-              <InscripcionForm />
+              <InscripcionForm tipoInscripcion="campus-navidad" />
             </Suspense>
           </div>
         </div>

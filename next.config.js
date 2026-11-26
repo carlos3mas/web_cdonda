@@ -34,13 +34,33 @@ const nextConfig = {
     return [
       {
         source: '/campus-pascua',
-        destination: '/campus-verano',
-        permanent: true,
+        destination: '/campus-navidad',
+        permanent: false,
       },
       {
         source: '/campus-pascua/inscripcion',
-        destination: '/campus-verano/inscripcion',
-        permanent: true,
+        destination: '/campus-navidad/inscripcion',
+        permanent: false,
+      },
+      {
+        source: '/campus-verano',
+        destination: '/campus-navidad',
+        permanent: false,
+      },
+      {
+        source: '/campus-verano/inscripcion',
+        destination: '/campus-navidad/inscripcion',
+        permanent: false,
+      },
+      {
+        source: '/inscripcion-anual',
+        destination: '/inscripcion',
+        permanent: false,
+      },
+      {
+        source: '/foto-ficha',
+        destination: '/inscripcion',
+        permanent: false,
       },
     ]
   },

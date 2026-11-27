@@ -40,8 +40,8 @@ export function HeroSection() {
               <Image
                 src="/images/campus/cartel-campus.webp"
                 alt="Cartel Campus de Navidad"
-                width={800}
-                height={1067}
+                width={819}
+                height={1024}
                 className="object-contain w-full h-auto"
                 priority
                 quality={85}
